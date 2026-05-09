@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .input-field {
+            background-color: #252525;
+            border: 1px solid #333;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📸 Photo Gallery</h1>
+        <button id="logoutBtn" class="btn btn-danger hidden" onclick="logout()">Logout</button>
+    </header>
+    <main>
+        <div id="auth" class="card">
+            <h2>Welcome</h2>
+            <p class="subtitle">Sign in or create an account</p>
+            <input id="username" type="text" placeholder="Username" class="input-field"/>
+            <input id="password" type="password" placeholder="Password" class="input-field"/>
+            <div class="button-row">
+                <button class="btn btn-ghost" onclick="register()">Register</button>
+                <button class="btn btn-primary" onclick="login()">Login</button>
+            </div>
+        </div>
+        <div id="app" style="display:none">
+            <div class="top-row">
+                <div class="card">
+                    <h2>Upload Photo</h2>
+                    <button class="btn btn-success btn-block" onclick="showUploadForm()">⬆ Upload Photo</button>
+                    <form id="uploadForm" style="display:none;" onsubmit="event.preventDefault(); uploadPhoto();">
+                        <input type="text" id="photoTitle" placeholder="Title" class="input-field" required />
+                        <input type="text" id="photoDescription" placeholder="Description" class="input-field" />
+                        <input type="text" id="photoTags" placeholder="Tags (comma separated)" class="input-field" />
+                        <input type="file" id="photoFile" required /><br/>
+                        <button type="submit" class="btn btn-success btn-block">Submit</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h2>Search Photos</h2>
+                    <input id="search" type="text" placeholder="Search by title..." class="input-field" />
+                    <button class="btn btn-accent btn-block" onclick="search()">🔍 Search</button>
+                </div>
+            </div>
+            <div id="gallery" class="gallery"></div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
